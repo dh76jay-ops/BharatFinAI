@@ -10,6 +10,6 @@ groq
 newsapi-python
 python-dotenv
 fpdf2
-sklearn
+scikit-learn
 scipy
 arch
