@@ -5,6 +5,7 @@ from core.signals import get_signal
 from ai.prompts import BOOK_KNOWLEDGE
 from ui.styles import CUSTOM_CSS
 from ui.risk_tab import render_risk_tab
+from ui.market_scanner_tab import render_advanced_market_scanner
 from data.feedback import save_feedback, load_feedback
 import streamlit as st
 from textblob import TextBlob
@@ -458,7 +459,7 @@ with st.sidebar:
         if st.button(
             stock,
             key=f"quick_{stock}",
-            use_container_width=True
+            use_container_width="stretch"
         ):
             st.session_state["watch_stock"] = stock
 
@@ -571,7 +572,7 @@ if st.sidebar.button("Add To Portfolio"):
 df_port = pd.read_csv(PORTFOLIO_FILE)
 
 if len(df_port) > 0:
-    st.sidebar.dataframe(df_port, use_container_width=True)
+    st.sidebar.dataframe(df_port, use_container_width="stretch")
     # Portfolio Summary
 
     total_investment = (df_port["Quantity"] * df_port["BuyPrice"]).sum()
@@ -629,7 +630,7 @@ if len(df_port) > 0:
 
         st.sidebar.dataframe(
             portfolio_df,
-            use_container_width=True
+            use_container_width="stretch"
         )
 
         st.sidebar.metric(
@@ -870,7 +871,7 @@ with st.sidebar:
 
 
             feedback_df,
-            use_container_width=True,
+            use_container_width="stretch",
             hide_index=True
         )
 
@@ -1600,7 +1601,7 @@ with tab1:
 
                         st.dataframe(
                             bs_display.round(2),
-                            use_container_width=True
+                            use_container_width="stretch"
                         )
 
                     else:
@@ -1861,7 +1862,7 @@ with tab1:
 
                         st.dataframe(
                             is_display.round(2),
-                            use_container_width=True
+                            use_container_width="stretch"
                         )
 
                     else:
@@ -2096,7 +2097,7 @@ with tab1:
 
                         st.dataframe(
                             cf_display.round(2),
-                            use_container_width=True
+                            use_container_width="stretch"
                         )
 
                     else:
@@ -2665,7 +2666,7 @@ with tab1:
 
                     st.dataframe(
                         summary_df,
-                        use_container_width=True
+                        use_container_width="stretch"
                     )
 
                     positive_cagr_count = sum(
@@ -3080,7 +3081,7 @@ with tab1:
 
                     st.dataframe(
                         peer_comparison_df,
-                        use_container_width=True,
+                        use_container_width="stretch",
                         hide_index=True
                     )
 
@@ -3669,7 +3670,7 @@ with tab1:
 
                     st.dataframe(
                         pd.DataFrame(factor_table_rows),
-                        use_container_width=True
+                        use_container_width="stretch"
                     )
 
                     if available_factor_weight < 0.7:
@@ -4562,7 +4563,7 @@ with tab1:
 
                                 st.dataframe(
                                     pd.DataFrame(nws_event_rows),
-                                    use_container_width=True,
+                                    use_container_width="stretch",
                                     hide_index=True
                                 )
 
@@ -4792,7 +4793,7 @@ with tab1:
                         st.error("🔴 Weak Portfolio Structure")
 
                         st.markdown("---")
-                        st.subheader("🏆 Final AI Grade")
+                        st.subheader(" Final AI Grade")
 
                         if portfolio_score >= 90:
                             st.success("🏆 Grade A+ | Elite Portfolio")
@@ -4841,7 +4842,7 @@ with tab1:
                 st.error("🛑 Action: Avoid")
 
             st.markdown("---")
-            st.subheader("🏆 Warren Buffett Quality Score")
+            st.subheader(" Warren Buffett Quality Score")
 
             buffett_score = 0
 
@@ -5302,7 +5303,7 @@ Max 350 words. End me likho: "Ye sirf research summary hai, investment advice na
 
                     st.dataframe(
                         pd.DataFrame(bt_trades),
-                        use_container_width=True,
+                        use_container_width="stretch",
                         hide_index=True
                     )
 
@@ -5427,7 +5428,7 @@ Max 350 words. End me likho: "Ye sirf research summary hai, investment advice na
 
                     st.dataframe(
                         fid_df,
-                        use_container_width=True,
+                        use_container_width="stretch",
                         hide_index=True
                     )
 
@@ -5458,6 +5459,8 @@ Max 350 words. End me likho: "Ye sirf research summary hai, investment advice na
 # TAB 2: MULTI SCANNER
 # ─────────────────────────────────────────
 with tab2:
+    render_advanced_market_scanner(get_stock_data)
+    st.divider()
     
     st.markdown("### 🔭 Multi-Stock Scanner")
     st.caption("Ek saath multiple stocks analyze karo — Heap-based ranking")
@@ -5918,7 +5921,7 @@ with tab3:
     run_analysis = st.button(
     "Run / Refresh Evidence Analysis",
     type="primary",
-    use_container_width=True,
+    use_container_width="stretch",
     key="cmp_run_evidence"
 )
 
@@ -6213,7 +6216,7 @@ with tab3:
                 )
                 st.plotly_chart(
                     timeline_figure,
-                    use_container_width=True,
+                    use_container_width="stretch",
                     key="cmp_dual_stock_timeline"
                 )
                 st.caption(
@@ -6357,7 +6360,7 @@ with tab3:
 
         st.dataframe(
             factor_df,
-            use_container_width=True,
+            use_container_width="stretch",
             hide_index=True
         )
 
@@ -6391,7 +6394,7 @@ with tab3:
 
                     st.dataframe(
                         metrics_df,
-                        use_container_width=True,
+                        use_container_width="stretch",
                         hide_index=True
                     )
 
@@ -6494,7 +6497,7 @@ with tab3:
 
                     st.dataframe(
                         pd.DataFrame(contribution_rows),
-                        use_container_width=True,
+                        use_container_width="stretch",
                         hide_index=True
                     )
 
@@ -7027,7 +7030,7 @@ if len(watchlist_table) >= 3:
     top2 = watchlist_table.iloc[1]
     top3 = watchlist_table.iloc[2]
 
-    st.sidebar.markdown("### 🏆 Watchlist Battle Royale")
+    st.sidebar.markdown("### Watchlist Battle Royale")
 
     st.sidebar.success(
         f"🥇 #1 {top1['Stock']} | Score: {top1['Score']}"
@@ -7068,7 +7071,7 @@ if not oversold_stocks.empty:
 else:
     st.sidebar.info("Abhi koi oversold opportunity nahi mili.")
 
-st.sidebar.markdown("### 🏆 Top Watchlist Pick")
+st.sidebar.markdown("### Top Watchlist Pick")
 
 import pandas as pd
 
@@ -7930,7 +7933,7 @@ with tab4:
         run_quant = st.button(
             "🚀 Run Quant Research",
             type="primary",
-            use_container_width=True,
+            use_container_width="stretch",
             key="quant_run_v2"
         )
 
@@ -8124,7 +8127,7 @@ with tab4:
 
         st.plotly_chart(
             fig_equity,
-            use_container_width=True,
+            use_container_width="stretch",
             key="quant_equity_v2"
         )
 
@@ -8155,7 +8158,7 @@ with tab4:
 
         st.plotly_chart(
             fig_dd,
-            use_container_width=True,
+            use_container_width="stretch",
             key="quant_drawdown_v2"
         )
 
@@ -8203,7 +8206,7 @@ with tab4:
             (
                 monthly_pivot * 100
             ).round(2),
-            use_container_width=True
+            use_container_width="stretch"
         )
 
 
@@ -8256,7 +8259,7 @@ with tab4:
 
         st.plotly_chart(
             fig_rs,
-            use_container_width=True,
+            use_container_width="stretch",
             key="quant_rolling_sharpe"
         )
 
@@ -8354,7 +8357,7 @@ with tab4:
 
         st.dataframe(
             research_df.round(3),
-            use_container_width=True,
+            use_container_width="stretch",
             hide_index=True
         )
 
@@ -8416,7 +8419,7 @@ with tab4:
         # STRATEGY COMPARISON
         # ========================================================
 
-        st.markdown("### 🏆 Strategy Comparison")
+        st.markdown("### Strategy Comparison")
 
         comparison_strategies = [
             "SMA Crossover",
@@ -8525,7 +8528,7 @@ with tab4:
 
             st.dataframe(
                 comparison_df.round(3),
-                use_container_width=True,
+                use_container_width="stretch",
                 hide_index=True
             )
 
@@ -8588,7 +8591,7 @@ with tab4:
             bt[
                 signal_columns
             ].tail(30).round(4),
-            use_container_width=True
+            use_container_width="stretch"
         )
 
 
@@ -8870,7 +8873,7 @@ with tab4:
 
                 st.dataframe(
                     factor_df.round(3),
-                    use_container_width=True,
+                    use_container_width="stretch",
                     hide_index=True
                 )
 
@@ -8894,7 +8897,7 @@ with tab4:
 
                 st.plotly_chart(
                     fig_corr,
-                    use_container_width=True,
+                    use_container_width="stretch",
                     key="quant_factor_corr_v2"
                 )
 
@@ -8927,7 +8930,7 @@ with tab4:
 
                 st.plotly_chart(
                     fig_risk,
-                    use_container_width=True,
+                    use_container_width="stretch",
                     key="quant_factor_risk_v2"
                 )
 
@@ -9098,7 +9101,7 @@ with tab4:
     run_research = st.button(
         "🧠 Run Advanced Quant Research",
         type="primary",
-        use_container_width=True,
+        use_container_width="stretch",
         key="quant_v3_run"
     )
 
@@ -9429,7 +9432,7 @@ with tab4:
 
             st.dataframe(
                 optimization_df.head(15).round(3),
-                use_container_width=True,
+                use_container_width="stretch",
                 hide_index=True
             )
 
@@ -9660,7 +9663,7 @@ with tab4:
 
                 st.dataframe(
                     wf_df.round(3),
-                    use_container_width=True,
+                    use_container_width="stretch",
                     hide_index=True
                 )
 
@@ -9713,7 +9716,7 @@ with tab4:
         # ========================================================
 
         st.markdown(
-            "### 🎲 Monte Carlo Strategy Validation"
+            "### Monte Carlo Strategy Validation"
         )
 
         st.caption(
@@ -9884,7 +9887,7 @@ with tab4:
 
             st.plotly_chart(
                 fig_mc,
-                use_container_width=True,
+                use_container_width="stretch",
                 key="quant_mc_distribution"
             )
 
@@ -10008,7 +10011,7 @@ with tab4:
         # ========================================================
 
         st.markdown(
-            "### 🏆 Quant Robustness Score"
+            "###  Quant Robustness Score"
         )
 
         score = 0
@@ -10383,7 +10386,7 @@ with tab4:
 
     if st.button(
         "▶️ Run Quant V4 Portfolio Research",
-        use_container_width=True,
+        use_container_width="stretch",
         key="run_quant_v4"
     ):
 
@@ -10774,7 +10777,7 @@ with tab4:
 
         st.plotly_chart(
             fig_v4_equity,
-            use_container_width=True,
+            use_container_width="stretch",
             key="quant_v4_equity"
         )
 
@@ -10803,7 +10806,7 @@ with tab4:
 
         st.plotly_chart(
             fig_v4_dd,
-            use_container_width=True,
+            use_container_width="stretch",
             key="quant_v4_drawdown"
         )
 
@@ -10827,7 +10830,7 @@ with tab4:
 
         st.plotly_chart(
             fig_v4_alloc,
-            use_container_width=True,
+            use_container_width="stretch",
             key="quant_v4_allocation"
         )
 
@@ -10854,7 +10857,7 @@ with tab4:
 
         st.dataframe(
             allocation_display,
-            use_container_width=True,
+            use_container_width="stretch",
             hide_index=True
         )
 
@@ -10878,7 +10881,7 @@ with tab4:
 
         st.dataframe(
             v4_risk_table.round(2),
-            use_container_width=True,
+            use_container_width="stretch",
             hide_index=True
         )
 
@@ -10899,7 +10902,7 @@ with tab4:
 
         st.plotly_chart(
             fig_v4_corr,
-            use_container_width=True,
+            use_container_width="stretch",
             key="quant_v4_corr"
         )
 
@@ -10933,7 +10936,7 @@ with tab4:
 
         st.plotly_chart(
             fig_v4_rr,
-            use_container_width=True,
+            use_container_width="stretch",
             key="quant_v4_risk_return"
         )
 
@@ -11110,7 +11113,7 @@ with tab4:
 
     v5_threshold = st.slider("Future Return Threshold (%) for BUY", 0.5, 5.0, 1.0, 0.1, key="quant_v5_thresh") / 100
 
-    if st.button("▶️ Run ML Analysis", key="run_quant_v5", use_container_width=True):
+    if st.button("▶️ Run ML Analysis", key="run_quant_v5", use_container_width="stretch"):
         try:
             from sklearn.linear_model import LogisticRegression
             from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
@@ -11239,7 +11242,7 @@ with tab4:
                     if results:
                         res_df = pd.DataFrame(results).sort_values("F1", ascending=False)
                         st.markdown("### Model Comparison")
-                        st.dataframe(res_df, use_container_width=True, hide_index=True)
+                        st.dataframe(res_df, use_container_width="stretch", hide_index=True)
 
                         best_name = res_df.iloc[0]["Model"]
                         best_model, best_proba, best_pred = trained[best_name]
@@ -11270,11 +11273,11 @@ with tab4:
                         if hasattr(best_model, "feature_importances_"):
                             imp = pd.Series(best_model.feature_importances_, index=feature_cols).sort_values(ascending=False)
                             fig_imp = px.bar(x=imp.values, y=imp.index, orientation="h", title="Feature Importance")
-                            st.plotly_chart(fig_imp, use_container_width=True, key="v5_feat_imp")
+                            st.plotly_chart(fig_imp, use_container_width="stretch", key="v5_feat_imp")
                         elif hasattr(best_model, "coef_"):
                             coef = pd.Series(np.abs(best_model.coef_[0]), index=feature_cols).sort_values(ascending=False)
                             fig_imp = px.bar(x=coef.values, y=coef.index, orientation="h", title="|Coefficient| Importance")
-                            st.plotly_chart(fig_imp, use_container_width=True, key="v5_coef_imp")
+                            st.plotly_chart(fig_imp, use_container_width="stretch", key="v5_coef_imp")
 
                         # Simple ML equity curve (long when predicted 1)
                         test_returns = df.loc[X_test.index, "Return"].fillna(0)
@@ -11286,7 +11289,7 @@ with tab4:
                         fig_eq.add_trace(go.Scatter(x=ml_eq.index, y=ml_eq.values, name="ML Strategy"))
                         fig_eq.add_trace(go.Scatter(x=bh_eq.index, y=bh_eq.values, name="Buy & Hold"))
                         fig_eq.update_layout(title="ML vs Buy & Hold (Test Period)", template="plotly_dark")
-                        st.plotly_chart(fig_eq, use_container_width=True, key="v5_equity")
+                        st.plotly_chart(fig_eq, use_container_width="stretch", key="v5_equity")
 
                         # Metrics
                         ml_ret = ml_eq.iloc[-1] - 1 if len(ml_eq) else 0
@@ -11326,7 +11329,7 @@ with tab4:
     with v6_c2:
         v6_period = st.selectbox("Period", ["1y", "2y", "3y", "5y"], index=1, key="quant_v6_period")
 
-    if st.button("▶️ Run Risk & Factor Analysis", key="run_quant_v6", use_container_width=True):
+    if st.button("▶️ Run Risk & Factor Analysis", key="run_quant_v6", use_container_width="stretch"):
         try:
             yf_sym = v6_symbol.upper() if v6_symbol.upper().endswith(".NS") else v6_symbol.upper() + ".NS"
             hist = yf.Ticker(yf_sym).history(period=v6_period, auto_adjust=True)
@@ -11387,7 +11390,7 @@ with tab4:
                         f"{beta:.2f}" if pd.notna(beta) else "N/A"
                     ]
                 })
-                st.dataframe(factor_df, use_container_width=True, hide_index=True)
+                st.dataframe(factor_df, use_container_width="stretch", hide_index=True)
 
                 st.markdown("### Risk Metrics")
                 r1, r2, r3, r4 = st.columns(4)
@@ -11417,7 +11420,7 @@ with tab4:
                 dd_series = (cum / cum.cummax() - 1) * 100
                 fig_dd = go.Figure(go.Scatter(x=dd_series.index, y=dd_series.values, fill="tozeroy", name="Drawdown %"))
                 fig_dd.update_layout(title="Drawdown", template="plotly_dark", yaxis_title="%")
-                st.plotly_chart(fig_dd, use_container_width=True, key="v6_dd")
+                st.plotly_chart(fig_dd, use_container_width="stretch", key="v6_dd")
 
         except Exception as e:
             st.error(f"Risk engine error: {e}")
@@ -11434,7 +11437,7 @@ with tab4:
         "Not equivalent to any commercial institutional platform."
     )
 
-    if st.button("▶️ Generate Quant Conviction Report", key="run_quant_v7", use_container_width=True):
+    if st.button("▶️ Generate Quant Conviction Report", key="run_quant_v7", use_container_width="stretch"):
         # Aggregate scores from session or compute light versions
         ml_score = st.session_state.get("v5_ml_score", 50)
         risk_score = st.session_state.get("v6_risk_score", 60)
@@ -11506,7 +11509,7 @@ with tab4:
     
 with tab5:
 
-            st.markdown("## 🎲 Monte Carlo Simulation")
+            st.markdown("## Monte Carlo Simulation")
 
             mc_symbol = st.text_input(
                 "Stock Symbol",
@@ -11603,7 +11606,7 @@ with tab6:
     render_risk_tab()
 
 with tab7:
-    st.markdown("## 📊 Portfolio Optimizer")
+    st.markdown("##  Portfolio Optimizer")
 
     investment = st.number_input(
         "Investment Amount (₹)",
@@ -11760,7 +11763,7 @@ with tab7:
         ) * investment
 
         st.dataframe(result_df)
-        st.subheader("🏦 Sector Concentration Risk")
+        st.subheader(" Sector Concentration Risk")
 
         sector_map = {
             "RELIANCE": "Energy",
@@ -11976,7 +11979,7 @@ with tab7:
             f"{best_sharpe:.2f}"
         )
 
-        st.subheader("🧪 Stress Testing Engine")
+        st.subheader(" Stress Testing Engine")
 
         stress_results = {
             "NIFTY Crash (-10%)": -10,
@@ -12011,10 +12014,10 @@ with tab7:
             )
 
         st.success(
-            "🏆 Maximum Sharpe Ratio Portfolio Found"
+            " Maximum Sharpe Ratio Portfolio Found"
         )
 
-        st.subheader("🧠 AI Risk Diagnosis")
+        st.subheader(" AI Risk Diagnosis")
 
         issues = []
 
@@ -12060,9 +12063,9 @@ with tab7:
                     f"Reduce exposure to {row['Sector']} sector."
                 )
 
-        st.subheader("🏆 Portfolio Health Score")
+        st.subheader(" Portfolio Health Score")
 
-        st.markdown("## 🔄 AI Rebalancing Suggestions")
+        st.markdown("##  AI Rebalancing Suggestions")
 
         top_stock = result_df.loc[
             result_df["Allocation %"].idxmax(),
@@ -12131,7 +12134,7 @@ with tab7:
             st.error("❌ Weak Portfolio")
 
 
-        st.subheader("🤖 AI Portfolio Advisor")
+        st.subheader(" AI Portfolio Advisor")
 
         if best_sharpe > 1:
             st.success("Excellent risk-adjusted portfolio.")
@@ -12154,7 +12157,7 @@ with tab7:
         else:
             st.warning("Portfolio risk jyada hai compared to expected return.")
 
-            st.subheader("🎲 Monte Carlo Simulation")
+            st.subheader(" Monte Carlo Simulation")
 
         simulations = 1000
         days = 252
@@ -12247,7 +12250,7 @@ with tab7:
             else:
                 st.info(f"🟡 {stock}: HOLD Signal (RSI={rsi:.1f})")
 
-        st.subheader("🏆 Stock Ranking Engine")
+        st.subheader(" Stock Ranking Engine")
 
         ranking_df = result_df.copy()
 
@@ -12270,7 +12273,7 @@ with tab7:
 # PORTFOLIO BETA
 # ─────────────────────────────────────────
 
-        st.subheader("📐 Portfolio Beta (vs NIFTY)")
+        st.subheader(" Portfolio Beta (vs NIFTY)")
 
         pi2_betas = {}
 
@@ -12345,7 +12348,7 @@ with tab7:
 
         st.dataframe(
             pi2_rebalance_df,
-            use_container_width=True,
+            use_container_width="stretch",
             hide_index=True
         )
 
@@ -12392,14 +12395,14 @@ with tab7:
 
         st.dataframe(
             pd.DataFrame(pi2_scenario_results),
-            use_container_width=True,
+            use_container_width="stretch",
             hide_index=True
         )
 
         with st.expander("📋 Assumptions used (sector sensitivity, approximate)"):
             st.dataframe(
                 pd.DataFrame(pi2_sensitivity).T,
-                use_container_width=True
+                use_container_width="stretch"
             )
             st.caption(
                 "Energy=Crude ke saath sabse sensitive, Banking=Interest Rate ke saath, IT=USD/INR ke saath "
@@ -12457,7 +12460,7 @@ with tab7:
                 pi2_inst_rows.append({"Stock": pi2_stock, "Institutional Holding": "N/A", "Insider Holding": "N/A"})
 
         if any(r["Institutional Holding"] != "N/A" for r in pi2_inst_rows):
-            st.dataframe(pd.DataFrame(pi2_inst_rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(pi2_inst_rows), use_container_width="stretch", hide_index=True)
         else:
             st.info("Institutional holding data in stocks ke liye yfinance se available nahi hai.")
 
@@ -12478,7 +12481,7 @@ with tab7:
                 pi2_promoter_rows.append({"Stock": pi2_stock, "Promoter Change (QoQ %)": pi2_pchange})
 
             pi2_promoter_df = pd.DataFrame(pi2_promoter_rows)
-            st.dataframe(pi2_promoter_df, use_container_width=True, hide_index=True)
+            st.dataframe(pi2_promoter_df, use_container_width="stretch", hide_index=True)
 
             pi2_declining = pi2_promoter_df[pi2_promoter_df["Promoter Change (QoQ %)"] < -1]
 
